@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>BumiTani</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+  </head>
+
+  <body>
+    <button class="hamburger d-lg-none" id="menuToggle">
+      <i class="bi bi-list fs-3"></i>
+    </button>
+
+    <div id="sidebar" class="sidebar">
+      <a href="#">Beranda</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#berita">Berita</a>
+      <a href="profil.html">Profil Petani</a>
+      <a href="#kontak">Kontak</a>
+      <div class="d-flex flex-column align-items-center px-3 mt-4">
+        <button
+          class="btn btn-outline-success w-100 mb-2"
+          style="max-width: 200px"
+          data-bs-toggle="modal"
+          data-bs-target="#modalMasuk"
+        >
+          Masuk
+        </button>
+        <button
+          class="btn btn-success w-100"
+          style="max-width: 200px"
+          data-bs-toggle="modal"
+          data-bs-target="#modalDaftar"
+        >
+          Daftar
+        </button>
+      </div>
+    </div>
+
+    <div id="overlay" class="overlay"></div>
+
+    <nav class="navbar navbar-expand-lg shadow-sm fixed-top bg-white px-3">
+      <div class="container-fluid align-items-center">
+        <a class="navbar-brand fw-bold text-uppercase mx-auto mx-lg-0" href="#">
+          Bumi<span>Tani</span>
+        </a>
+
+        <div class="collapse navbar-collapse d-none d-lg-block mx-auto">
+          <ul class="navbar-nav flex-row gap-3">
+            <li class="nav-item"><a class="nav-link" href="#">Beranda</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#layanan">Layanan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#berita">Berita</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="profil.html">Profil Petani</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#kontak">Kontak</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tombol Masuk/Daftar -->
+        <div class="d-none d-lg-flex align-items-center ms-auto">
+          <button
+            class="btn btn-outline-success me-2"
+            data-bs-toggle="modal"
+            data-bs-target="#modalMasuk"
+          >
+            Masuk
+          </button>
+          <button
+            class="btn btn-success"
+            data-bs-toggle="modal"
+            data-bs-target="#modalDaftar"
+          >
+            Daftar
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div
+      class="modal fade"
+      id="modalMasuk"
+      tabindex="-1"
+      aria-labelledby="modalMasukLabel"
+      aria-hidden="true"
+      style="z-index: 1100"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content shadow-lg">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalMasukLabel">Masuk ke Akun</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Tutup"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="formMasuk">
+              <div class="mb-3">
+                <label for="emailMasuk" class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="emailMasuk"
+                  placeholder="nama@email.com"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="passwordMasuk" class="form-label">Kata Sandi</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="passwordMasuk"
+                />
+              </div>
+              <button type="submit" class="btn btn-success w-100">Masuk</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="modalDaftar"
+      tabindex="-1"
+      aria-labelledby="modalDaftarLabel"
+      aria-hidden="true"
+      style="z-index: 1100"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content shadow-lg">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalDaftarLabel">Daftar Akun Baru</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Tutup"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="formDaftar">
+              <div class="mb-3">
+                <label for="emailDaftar" class="form-label">Kata Sandi</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="emailDaftar"
+                  placeholder="nama@email.com"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="passwordDaftar" class="form-label"
+                  >Kata Sandi</label
+                >
+                <input
+                  type="password"
+                  class="form-control"
+                  id="passwordDaftar"
+                  placeholder="Buat Kata Sandi"
+                />
+              </div>
+              <button type="submit" class="btn btn-success w-100">
+                Daftar
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h2>Dukung Pertanian Indonesia yang Berkelanjutan</h2>
+      <p>Bersama petani dan teknologi menuju masa depan hijau</p>
+      <a href="#layanan" class="btn btn-light mt-3">Lihat Layanan</a>
+    </section>
+
+    <hr />
+
+    <!-- News Section -->
+    <section id="layanan" class="container py-4">
+      <div class="section-title">Layanan Unggulan</div>
+      <div class="row g-4">
+        <div class="col-6 col-md-4">
+          <a href="/penyuluhan" class="text-decoration-none text-dark">
+            <div class="service-card">
+              <img src="assets/img/Penyuluhan Petani.jpeg" alt="Penyuluhan" />
+              <h5>Penyuluhan Petani</h5>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4">
+          <a href="/pupuk" class="text-decoration-none text-dark">
+            <div class="service-card">
+              <img
+                src="assets/img/Distribusi Pupuk.jpeg"
+                alt="Distribusi Pupuk"
+              />
+              <h5>Distibusi Pupuk</h5>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4">
+          <a href="/alat" class="text-decoration-none text-dark">
+            <div class="service-card">
+              <img src="assets/img/Peminjaman Alat.jpeg" alt="Alat Pertanian" />
+              <h5>Peminjaman Alat</h5>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4">
+          <a href="/pasar" class="text-decoration-none text-dark">
+            <div class="service-card">
+              <img src="assets/img/Pasar Market.jpeg" alt="Pasar Tani" />
+              <h5>Pasar Hasil Panen</h5>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4">
+          <a href="/cuaca" class="text-decoration-none text-dark">
+            <div class="service-card">
+              <img src="assets/img/Info Cuaca.jpeg" alt="Informasi Cuaca" />
+              <h5>Info Cuaca Tani</h5>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-4">
+          <a href="/komunitas" class="text-decoration-none text-dark">
+            <div class="service-card">
+              <img
+                src="assets/img/Komunitas Petani.jpeg"
+                alt="Komunitas Petani"
+              />
+              <h5>Komunitas Petani</h5>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section id="berita" class="container py-4">
+      <div class="section-title">Berita Terkini</div>
+      <div class="news-card">
+        <img src="assets/img/news2.jpeg" alt="Berita 1" />
+        <div class="news-content">
+          <h5>
+            Pertanian Digital: Masa Depan Bumi Tani yang Cerdas dan
+            Berkelanjutan
+          </h5>
+          <p>
+            Di tengah tantangan global seperti perubahan iklim, krisis pangan,
+            dan keterbatasan lahan pertanian, inovasi dalam bidang pertanian
+            menjadi sangat krusial. Salah satu solusi yang tengah berkembang
+            pesat adalah penerapan pertanian digital (smart farming) di mana
+            seorang petani menggunakan teknologi tablet dan sensor digital untuk
+            memantau pertumbuhan tanaman.
+          </p>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="assets/img/news1.jpeg" alt="Berita 2" />
+        <div class="news-content">
+          <h5>
+            Penggunaan Pestisida dalam Pertanian: Antara Produktivitas dan
+            Keselamatan.
+          </h5>
+          <p>
+            Untuk mengatasi dampak negatif tersebut, banyak pihak mulai
+            mendorong pendekatan pertanian berkelanjutan. Ini termasuk
+            penggunaan pestisida alami atau hayati, rotasi tanaman, dan
+            penerapan teknologi ramah lingkungan. Pemerintah dan lembaga
+            pertanian juga mulai mensosialisasikan penggunaan pestisida yang
+            tepat dan aman, baik dari segi dosis maupun teknik penyemprotan.
+          </p>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="assets/img/news3.jpeg" alt="Berita 2" />
+        <div class="news-content">
+          <h5>
+            Pemerintah Salurkan Bantuan Alat Pertanian ke Daerah Terpencil
+          </h5>
+          <p>
+            Dalam upaya mendukung produktivitas petani kecil, Kementerian
+            Pertanian mendistribusikan berbagai alat pertanian modern ke
+            desa-desa terpencil.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <!-- image slider carousel -->
+    <section class="container py-4">
+      <div class="section-title">Mari Wujudkan Bumi Indonesia Yang Asri</div>
+      <p>Untuk Generasi Kini dan Masa Depan Yang Lestari</p>
+      <div
+        id="carousel-slide"
+        class="carousel slide mx-auto"
+        style="max-width: 960px"
+      >
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img
+              src="assets/img/Slider1.jpeg"
+              class="d-block w-100"
+              alt="Slide 1"
+              style="height: 540px; object-fit: cover"
+            />
+          </div>
+          <div class="carousel-item">
+            <img
+              src="assets/img/Slider2.jpeg"
+              class="d-block w-100"
+              alt="Slide 2"
+              style="height: 540px; object-fit: cover"
+            />
+          </div>
+          <div class="carousel-item">
+            <img
+              src="assets/img/Slider3.jpeg"
+              class="d-block w-100"
+              alt="Slide 3"
+              style="height: 540px; object-fit: cover"
+            />
+          </div>
+          <div class="carousel-item">
+            <img
+              src="assets/img/Slider4.jpeg"
+              class="d-block w-100"
+              alt="Slide 3"
+              style="height: 540px; object-fit: cover"
+            />
+          </div>
+        </div>
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#carousel-slide"
+          data-bs-slide="prev"
+        >
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#carousel-slide"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer id="kontak" class="bg-dark text-white pt-5 pb-3">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+            <h5>BumiTani</h5>
+            <p>
+              Menumbuhkan Harapan, Memanen Masa Depan. Dari Bumi, Untuk
+              Kehidupan. Bersama Petani, Membangun Negeri.
+            </p>
+          </div>
+          <div class="col-md-4">
+            <h5>Menu</h5>
+            <ul class="list-unstyled">
+              <li>
+                <a href="#" class="text-white text-decoration-none">Beranda</a>
+              </li>
+              <li>
+                <a href="#layanan" class="text-white text-decoration-none"
+                  >Layanan</a
+                >
+              </li>
+              <li>
+                <a href="#berita" class="text-white text-decoration-none"
+                  >Berita</a
+                >
+              </li>
+              <li>
+                <a href="profil.html" class="text-white text-decoration-none"
+                  >Profil Petani</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h5>Kontak Kami</h5>
+            <p>
+              <a href="#">Email: BumiTani@gmail.com</a>
+            </p>
+            <p>Telepon: +62 8384 0320 376</p>
+            <p>
+              Alamat: Jalan Raya Pasekan Maguwoharjo Depok Sleman Daerah
+              Istimewa Yogyakarta
+            </p>
+          </div>
+        </div>
+        <hr class="border-light" />
+        <div class="text-center">
+          <small>&copy; 2025 BumiTani.</small>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document
+        .getElementById("formMasuk")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const modal = bootstrap.Modal.getInstance(
+            document.getElementById("modalMasuk")
+          );
+          modal.hide();
+          setTimeout(() => {
+            alert("Berhasil masuk! Selamat Datang kembali");
+          }, 300);
+        });
+
+      document
+        .getElementById("formDaftar")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const modal = bootstrap.Modal.getInstance(
+            document.getElementById("modalDaftar")
+          );
+          modal.hide();
+          setTimeout(() => {
+            alert("Pendaftaran berhasil! Silakan login.");
+          }, 300);
+        });
+    </script>
+    <script>
+      const toggle = document.getElementById("menuToggle");
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("overlay");
+
+      toggle.addEventListener("click", () => {
+        sidebar.classList.toggle("open");
+        overlay.classList.toggle("show");
+      });
+
+      overlay.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+      });
+    </script>
+  </body>
+</html>
